@@ -21,7 +21,7 @@ Rules used here:
 | Z7 | Rose, Taylor, Wood, "Measurement of the Neutron Spectrum from Zeta", Nature 181, 1630-1632 | Nature no. 4624, June 1958 | https://www.nature.com/articles/1811630a0 | landing page only (paywall) | title, authors, issue, pages |
 | Z8 | Thonemann, Butt, Carruthers, Dellis, Fry, Gibson, Harding, Lees, McWhirter, Pease, Ramsden, Ward, "Controlled Release of Thermonuclear Energy: Production of High Temperatures and Nuclear Reactions in a Gas Discharge", Nature 181, 217-220 | Nature no. 4604, Jan 1958 | https://www.nature.com/articles/181217a0 | landing page only (paywall) | exact title, authors, issue, pages |
 | Z9 | R. Pease, "The story of 'Britain's Sputnik'" | BBC News, 15 Jan 2008 | http://news.bbc.co.uk/1/hi/sci/tech/7190813.stm | yes | later account, interviews with Gibson and R.S. Pease |
-| Z10 | Connor and Windsor, "Derek Robinson, 27 May 1941 - 2 December 2002" | Biogr. Mems Fell. R. Soc., 2011 | https://scientific-publications.ukaea.uk/wp-content/uploads/Published/Biogr.Mems-Fell.R.Soc_.pdf#page=6 | yes | later ZETA years, quiescent phase, Thomson scattering, T-3 |
+| Z10 | Connor and Windsor, "Derek Robinson, 27 May 1941 - 2 December 2002" | Biogr. Mems Fell. R. Soc., 2011 | https://scientific-publications.ukaea.uk/wp-content/uploads/Published/Biogr.Mems-Fell.R.Soc_.pdf#page=7 | yes | later ZETA years, quiescent phase, Thomson scattering, T-3 |
 | Z11 | J.B. Taylor, "Relaxation of Toroidal Plasma and Generation of Reverse Magnetic Fields", PRL 33, 1139 | APS, 4 Nov 1974 | https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.33.1139 | abstract only | theory of field reversal, compared with ZETA |
 | Z12 | "Mission to Moscow: 50 years on" | UKAEA, 22 Nov 2019 | https://www.ukaea.org/news/mission-to-moscow-50-years-on/ | yes | the 1969 Culham trip |
 | Z13 | "The design and performance of ZETA", record P-1519-UK | OSTI ETDEWEB 21070247 | https://www.osti.gov/etdeweb/biblio/21070247 | record and abstract only | proves the paper exists (30 figs, 6 tables) |
@@ -55,7 +55,7 @@ Rules used here:
 | Axial field, range seen | about 100 to 320 G plotted, 360 G in text; 0.010 to 0.036 T | Z2 p. 376 fig. 14; p. 378 | "32 cm when the field was 360 gauss" | High for 1958. The 400 G in the brief was not found. |
 | Axial field in the theory paper | 180 gauss; 0.018 T | Z3 p. 65 | "equal to the axial field (180 gauss)" | Theory input, not a conflict. |
 | Peak gas current, 1957-58 | up to 200,000 A; 0.2 MA | Z1 p. 6 [8] | "Peak currents up to 200,000 amperes" | High. Z2 fig. 12 has points from about 95 to 205 kA. |
-| Later current | "about a megampere" | Z10 p. 400 [6] | "plasma current of about a megampere (MA)" | A retrospective, rounded figure. No date. The 900 kA in the brief was not found in an opened source. |
+| Later current | "about a megampere" | Z10 p. 400 [7] | "plasma current of about a megampere (MA)" | A retrospective, rounded figure. No date. The 900 kA in the brief was not found in an opened source. |
 | Pulse length | up to 5 ms | Z1 p. 6 [8] | "for periods up to 5 milliseconds" | High |
 | Time off the walls (claimed) | 2 to 5 ms | Z1 p. 4 [6] | "isolated from the walls for periods of 2 to 5 thousandths" | A January 1958 claim. This is **not** an energy confinement time. |
 | Repetition | one pulse every 10 s | Z1 p. 6 [8]; Z2 p. 372 | "The current pulse is repeated every ten seconds" | High |
@@ -78,7 +78,7 @@ Rules used here:
 | Theoretical estimate | about 1e6 K; about 0.09 keV (derived) | Z3 p. 67 | "disagrees with the Doppler measurements" | An estimate, not a measurement. |
 | Electron temperature, outer gas | 1 to 5 x 1e5 K; 0.009 to 0.043 keV (derived) | Z2 p. 370 | "less dense regions of the discharge" | Valid only for the less dense part. |
 | Electron density (microwaves) | 3e13 cm^-3; 3e19 m^-3 | Z2 p. 369 | "reaching a maximum value of 3 x 10^13 cm-3" | The same paragraph says the beam could not reach the densest region at maximum current, so the centre was probably denser. |
-| Electron temperature, 1960s | some 2e6 K, 172 eV; 0.172 keV | Z10 p. 401 [7] | "electron temperature of some 2 x 10^6 K (or 172 electronvolts" | Laser scattering, years later and other conditions. **Do not combine with the 1957 point.** |
+| Electron temperature, 1960s | some 2e6 K, 172 eV; 0.172 keV | Z10 p. 401 [8] | "electron temperature of some 2 x 10^6 K (or 172 electronvolts" | Laser scattering, years later and other conditions. **Do not combine with the 1957 point.** |
 | Neutron energy, two current directions | 2.66 +/- 0.02 and 2.33 +/- 0.02 MeV | Z2 p. 377 | "indicating that the neutrons were not of thermonuclear origin" | High. A test source gave 2.45 +/- 0.022 MeV. |
 
 ## 3. Geometry for the schematic
@@ -87,7 +87,7 @@ Figures used, all in Z1: general lay-out [PDF 11], linked rings [PDF 15, printed
 
 1. **Torus.** One horizontal ring, R = 1.5 m, a = 0.5 m, aluminium, 25 mm wall. The photograph and cutaway show it built from short segments with flanges.
 2. **Iron cores.** Two separate vertical rings, on opposite sides of the torus. Each passes through the hole of the torus and around the outside, like links of a chain. The sketch on printed p. 13 shows this best. The photograph shows a large round frame around the tube, taller than a person. No core size was found, so any size in the model is **assumed**.
-3. **Pulse (primary) windings and bias windings.** The cutaway labels both (5 and 6) as many conductors laid around the big ring, passing over the tube where the core encircles it. No turn count.
+3. **Pulse (primary) windings and bias windings.** The cutaway labels both (5 and 6) as many conductors wound round the iron ring: they come out between tube and iron, bend over the face of the core and are clamped there in pairs. No turn count.
 4. **Axial field windings.** The cutaway (label 4) and the photograph show separate narrow multi-turn coils wrapped around the tube at regular spacing, with bare tube between them. They make the field along the tube. The number is not stated; any count is **assumed**.
 5. **Pumping.** The cutaway shows two wide pipes going down from the tube, with a separate cold trap beside them.
 6. **Window.** A viewing window (label 1) on the tube.
@@ -126,9 +126,9 @@ How it works, in order: the bank charges (25 kV, 10 s), a switch closes, the ban
 - ZETA kept running as a physics machine. Butt and others found a "quiescent phase": the toroidal field reversed by itself at the plasma edge and the fluctuations fell (Z10 p. 400, citing Butt et al. 1966).
 - Confinement in that period was "considerably longer than at other times in the pulse" (Z14 abstract, helium discharge; no number in the abstract).
 - Taylor (1974) explained the reversal as relaxation under constraints; the model agrees "well with observations on ZETA" (Z11 abstract). This is the basis of the reversed-field pinch (RFP).
-- Link to RFX-mod: Z4 Table VII lists RFX-mod as an RFP. HBTX at Culham "was a successor to ZETA" (Z10 p. 407 [13]). Say that RFX-mod belongs to the same RFP family; no opened source calls it a direct successor.
+- Link to RFX-mod: Z4 Table VII lists RFX-mod as an RFP. HBTX at Culham "was a successor to ZETA" (Z10 p. 407 [14]). Say that RFX-mod belongs to the same RFP family; no opened source calls it a direct successor.
 - Robinson, Boland and King used laser (Thomson) scattering on ZETA to measure electron temperature (Z10 p. 401).
-- Robinson was in Moscow from 1968. The Culham team (Peacock, Forrest, Wilcock, Robinson) worked on T-3 with V. Sannikov in 1969. First scattered signal: early July 1969. By 6 August there were 88 results, with temperatures over 1 keV (Z10 p. 404 [10]). Nature paper: November 1969 (Z10 p. 405).
+- Robinson was in Moscow from 1968. The Culham team (Peacock, Forrest, Wilcock, Robinson) worked on T-3 with V. Sannikov in 1969. First scattered signal: early July 1969. By 6 August there were 88 results, with temperatures over 1 keV (Z10 p. 404 [11]). Nature paper: November 1969 (Z10 p. 405).
 - Date note: "1968" (Robinson arrives) and "1969" (team and measurements, Z12) are both right.
 
 ## 5. Lawson point
@@ -156,7 +156,7 @@ Notes for the text:
 
 Not found in any opened source. Do not print these as facts:
 
-- **Shutdown date.** September 1968 is only on Wikipedia, which cites a UKAEA annual report we did not see.
+- **Exact shutdown date.** The Thonemann biography (S14 on the page) says that ZETA reached 1 MA in 1968 "before finally being switched off". September 1968 is only on Wikipedia.
 - **Exact day of the May 1958 statement.** 16 May was not confirmed. Z6 gives only "last week" in the issue of 26 May.
 - **Exact day of the Rose paper.** 14 June 1958 was not confirmed; the Nature page data say June 1958, no. 4624.
 - **900 kA** as a later peak current. Z10 says only "about a megampere".

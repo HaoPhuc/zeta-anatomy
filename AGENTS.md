@@ -28,7 +28,7 @@ A study page about ZETA at Harwell, for university students. The story comes fir
 ## How the drawing works
 
 - `D` in `machine.js` holds every dimension with its source id or the word assumed. Units are centimetres. Toroidal angles run counterclockwise from +X, poloidal angles start at the outboard midplane.
-- `D.cut` is the open part in Cutaway, 210° to 330°. The iron rings stand at 0° and 180°.
+- `D.cut` is the open part in Cutaway, 210° to 330°. The iron rings stand at 0° and 180°, with the pulse and bias conductors wound round them in pairs, as the booklet's cutaway shows (S1 p. 14).
 - `userData.ex` moves a sub-part when its part is taken apart, `userData.apart` moves a piece in the exploded view.
 - `H` hides the torus (`VESSEL_VIEW` in `data.js`).
 - `UI` in `data.js` holds all texts of the page, the story and both charts. A guide step with `strip` draws the neutron energy chart.

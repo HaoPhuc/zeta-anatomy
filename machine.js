@@ -7,11 +7,13 @@
     plasma:{R:150,a:30,glow:{edge:'#f6509e',core:'#ffd6ea'}}, // 200 kA pinch held off the wall S1; radius and colour assumed
     torus:{r0:50,r1:52.54,sections:12,flange:58,thick:2}, // bore S1, 1 in. wall S2; sections and flanges assumed
     axial:{n:24,r0:53.5,r1:59,turns:4,w:1.8,gap:.3}, // separate narrow coils S1; the rest assumed
-    lines:{r:67,side:3.4,pulse:[20,40,60,120,140,160,200,220,320,340],bias:[0,90,180]}, // named in S1; the rest assumed
+    // Pairs of conductors wound round each iron ring, one pulse and one bias winding: seen in S1 p. 14. The rest assumed.
+    // The two missing places, 240° and 300°, are where the ring rests on its cradle.
+    lines:{side:3.4,gap:3.2,clear:1.8,at:[0,20,40,60,80,100,120,140,160,180,200,220,260,280,320,340]},
     core:{n:2,r0:78,r1:118,w:44}, // two rings S5, seen in S1; size assumed
     pump:{at:[45,135],r:13}, // two pipes and a cold trap S1; the rest assumed
     legs:{at:[30,90,150,210,270,330],w:14},
-    cut:{from:210,end:330,lines:200,linesEnd:340},
+    cut:{from:210,end:330},
     scene:{floorZ:-150,floorR:330,dist:1500,zMax:118}
   };
 
@@ -131,16 +133,6 @@
       add(piece('axial','Coil at '+q+'°',{angle:q,front:inCut(q,C.from),lift:6}),winding,'bronze',{sub:'Coil turns'});
     }
 
-    // Conductors of the pulse and bias windings: they follow the tube the long way round, inside the iron rings.
-    const L=D.lines;
-    for(const [kind,list,tone] of [['Pulse',L.pulse,'copper'],['Bias',L.bias,'teal']])for(const p of list){
-      const x=R+L.r*Math.cos(p*DEG),z=L.r*Math.sin(p*DEG),h=L.side/2,k=.5;
-      const pc=piece('windings',kind+' conductor at '+p+'°',{apart:V(0,0,z>10?105:z<-10?-80:0),lift:z<-10?-8:8});
-      const o=[[x-h+k,z-h],[x+h-k,z-h],[x+h,z-h+k],[x+h,z+h-k],[x+h-k,z+h],[x-h+k,z+h],[x-h,z+h-k],[x-h,z-h+k]],sub=kind+' conductor';
-      add(pc,arc(o,C.linesEnd-360,C.lines+360-C.linesEnd),tone,{sub,mode:'back'});
-      add(pc,arc(o,C.lines,C.linesEnd-C.lines),tone,{sub,mode:'front'});
-    }
-
     // Iron cores: two upright rings, each linked with the torus like two links of a chain.
     const K=D.core,b=2.5,h=K.w/2;
     const ring=arc([[K.r0+b,-h],[K.r1-b,-h],[K.r1,-h+b],[K.r1,h-b],[K.r1-b,h],[K.r0+b,h],[K.r0,h-b],[K.r0,-h+b]],0,360,120).rotateX(Math.PI/2).translate(R,0,0);
@@ -168,6 +160,37 @@
       const pc=piece('core',side+' core',{angle:q,apart:V(235,0,0),lift:10});
       add(pc,ring,'iron',{sub:'Iron ring'});
       add(pc,cradle,'blue',{sub:'Cradle'});
+    }
+
+    // Pulse and bias windings: closed loops round the section of each iron ring, side by side in pairs. Every loop runs
+    // between tube and iron, over the face of the ring, along its outside and back.
+    const L=D.lines,seg=6;
+    // A rounded rectangle in the plane of radius and y. `out` pushes it outwards.
+    const track=out=>{
+      const c=2.5+out,a0=K.r0-L.clear-out,a1=K.r1+L.clear+out,w=h+L.clear+out,o=[];
+      for(const [u,v,from] of [[a1-c,w-c,0],[a0+c,w-c,90],[a0+c,-w+c,180],[a1-c,-w+c,270]])
+        for(let i=0;i<=seg;i++){const t=(from+90*i/seg)*DEG;o.push([u+c*Math.cos(t),v+c*Math.sin(t)])}
+      return o;
+    };
+    const inner=track(0),outer=track(L.side);
+    function loop(deg,side){
+      const ca=Math.cos(deg*DEG),sa=Math.sin(deg*DEG),s0=side*L.gap-L.side/2,s1=s0+L.side,pos=[],ix=[],n=inner.length;
+      const at=([u,v],s)=>[R+u*ca-s*sa,v,u*sa+s*ca];
+      const quad=(...q)=>{const i=pos.length/3;for(const p of q)pos.push(...p);ix.push(i,i+1,i+2,i,i+2,i+3)};
+      for(let i=0;i<n;i++){
+        const m=(i+1)%n,a=inner[i],b=inner[m],c=outer[i],d=outer[m];
+        quad(at(c,s0),at(d,s0),at(d,s1),at(c,s1));quad(at(a,s1),at(b,s1),at(b,s0),at(a,s0));
+        quad(at(a,s0),at(b,s0),at(d,s0),at(c,s0));quad(at(c,s1),at(d,s1),at(b,s1),at(a,s1));
+      }
+      return outward(geometry(pos,null,ix));
+    }
+    for(const deg of L.at){
+      const pulse=loop(deg,-1),bias=loop(deg,1);
+      for(const [q,side] of [[0,'Right'],[180,'Left']]){
+        const pc=piece('windings',side+' core, pair at '+deg+'°',{angle:q,apart:V(235,0,0),lift:10});
+        add(pc,pulse,'copper',{sub:'Pulse conductor'});
+        add(pc,bias,'teal',{sub:'Bias conductor'});
+      }
     }
 
     // Pumping lines: a wide pipe down from the tube, a pump below it and a cold trap beside it.

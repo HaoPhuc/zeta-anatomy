@@ -16,9 +16,25 @@ const named = (s) => (m) => m.userData.sub === s;
 const wall = reach('torus', named('Tube wall')), flange = reach('torus'), gas = reach('plasma'), coil = reach('axial'), line = reach('windings'), iron = reach('core', named('Iron ring'));
 ok(2 * G.R === 300 && near(wall[0], 50), `mean diameter 3 m, bore 1 m (${2 * G.R}, ${(2 * wall[0]).toFixed(2)} cm)`);
 ok(near(wall[1] - wall[0], 2.54), `wall one inch thick (${(wall[1] - wall[0]).toFixed(2)} cm)`);
-for (const [id, n] of [['core', 2], ['torus', 12], ['axial', 24], ['windings', 13], ['pumps', 2], ['frame', 6]]) ok(list(id).length === n && D.PARTS.find((p) => p.id === id).count === n, `${id}: ${n} pieces drawn`);
+for (const [id, n] of [['core', 2], ['torus', 12], ['axial', 24], ['windings', 32], ['pumps', 2], ['frame', 6]]) ok(list(id).length === n && D.PARTS.find((p) => p.id === id).count === n, `${id}: ${n} pieces drawn`);
 ok(gas[1] < wall[0] - 5, `the gas ring stays off the wall by ${(wall[0] - gas[1]).toFixed(1)} cm`);
-ok(coil[0] > wall[1] && coil[1] < line[0] && flange[1] < line[0] && line[1] < iron[0], `tube, coils, conductors and iron lie outside each other (${[wall[1], coil[0], coil[1], line[0], line[1], iron[0]].map((x) => x.toFixed(1)).join(' < ')})`);
+ok(coil[0] > wall[1] && coil[1] < line[0] && flange[1] < line[0] && line[0] < iron[0], `tube, coils, conductors and iron follow each other outwards (${[wall[1], coil[0], coil[1], line[0], iron[0]].map((x) => x.toFixed(1)).join(' < ')})`);
+
+// Every conductor is wound round the iron: it passes inside and outside the ring and touches neither ring nor cradle.
+{
+  const K = G.core, h = K.w / 2; let gap = 1e9, unwound = 0, cradle = 0;
+  for (const pc of list('windings')) for (const m of pc.children) {
+    let inside = 0, outside = 0, front = 0, back = 0;
+    vertices(m, (v) => {
+      const dx = Math.abs(v.x) - G.R, rho = Math.hypot(dx, v.z), dr = Math.max(K.r0 - rho, rho - K.r1), dy = Math.abs(v.y) - h;
+      gap = Math.min(gap, Math.max(dr, dy));
+      if (dy < 0) rho < K.r0 ? inside++ : outside++; else v.y > 0 ? front++ : back++;
+      if (v.z < -90 && Math.abs(dx) > 49.5 && Math.abs(dx) < 74.5 && dy < -2.5) cradle++;
+    });
+    if (!inside || !outside || !front || !back) unwound++;
+  }
+  ok(!unwound && gap > 1 && !cradle, `32 pairs are wound round the iron, ${(gap * 10).toFixed(0)} mm clear of it (${unwound}, ${cradle})`);
+}
 
 // Linked like a chain: each iron ring crosses the midplane once in the hole of the torus and once outside it.
 for (const pc of list('core')) {
@@ -57,7 +73,7 @@ ok(!open && kept > 0, `the front is open from 210° to 330° (${open})`);
 A.setMode('explode'); await settle();
 let into = 0;
 each('core', (v) => { if (Math.hypot(v.x, v.y) < 222) into++; });
-each('windings', (v) => { if (minor(v) < 62) into++; });
+each('windings', (v) => { if (Math.hypot(v.x, v.y) < 222) into++; });
 each('pumps', (v) => { if (minor(v) < 62) into++; });
 each('frame', (v) => { if (minor(v) < 62) into++; });
 ok(!into, `nothing passes through another part in the exploded view (${into} points inside)`);

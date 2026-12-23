@@ -9,7 +9,7 @@ Reference only. The model shows how the machine worked. It is not a construction
 ## What to look at
 
 1. **Run guide** tells the story in eight steps: the transformer, the pinch, the neutrons of August 1957, the claim, the test, the correction, and what came after.
-2. The chart **Neutron energy seen from one side** shows the measurement that settled the question.
+2. The chart **Neutron energy seen along the ring** shows the measurement that settled the question.
 3. **How far from ignition?** places ZETA on a Lawson chart beside RFX-mod.
 4. **See how the rings link** in the header isolates the two iron cores.
 
@@ -44,13 +44,13 @@ Every value has a tag. A source number (S1, S2, …) opens the document. **Deriv
 | Mean diameter 3 m and bore 1 m | Radius and colour of the gas ring |
 | Aluminium wall, 1 inch | Number of sections, flanges |
 | Two iron cores linked with the torus (number and position) | Core size and cradles |
-| | Pulse and bias windings, axial field coils |
+| | Pulse and bias windings (seen wound round the cores in pairs), axial field coils |
 | | Pumping lines, supports, floor level |
 
 Points to know when you use a number:
 
 - **Lawson point:** it comes from a 2021 survey that cites the 1959 design paper, which was not opened. The survey does not say how the confinement time was found.
-- **Nature papers of 1958** (S7, S8): only title, authors and issue were checked. The neutron energies come from the Geneva paper of the same group (S2).
+- **Nature papers of 1958** (S7, S8): only title, authors and issue were checked. The neutron energies come from the Geneva paper of the same laboratory (S2).
 - **Claimed temperature:** 2 to 5 million °C was the claim of January 1958. The later survey gives about 1 million K.
 
 ## Open data gaps
@@ -58,7 +58,7 @@ Points to know when you use a number:
 - Size and mass of the iron cores, turns of the pulse winding, task of the bias winding.
 - Number of axial field coils and of torus sections, insulating gaps, inner lining.
 - Pumping speed, lowest pressure, layout of the capacitor bank.
-- Date of the final shutdown and the highest current reached in later years.
+- Exact date of the final shutdown.
 
 ## Files
 

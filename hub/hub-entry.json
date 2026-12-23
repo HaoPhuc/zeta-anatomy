@@ -50,7 +50,7 @@
       "kind": "Toroidal pinch",
       "topology": "pinch",
       "status": "available",
-      "description": "The story of ZETA at Harwell, United Kingdom: how a transformer drives current through a ring of gas, what the neutrons of 1957 were, and how reversing the current showed their cause. The model is schematic. Only the size and wall of the torus follow published numbers. Reference only.",
+      "description": "The story of ZETA at Harwell, United Kingdom: how a transformer drives current through a ring of gas, what the neutrons of 1957 were, and how reversing the current showed that they were not thermonuclear. The model is schematic. Only the size and wall of the torus follow published numbers. Reference only.",
       "repo": null,
       "ref": "main",
       "entry": "index.html",
@@ -79,7 +79,7 @@
           "src": "/heroes/zeta-exploded.webp",
           "fit": "whole",
           "label": "Exploded",
-          "caption": "Iron cores, conductors, pumps and supports moved away from the torus."
+          "caption": "Iron cores with their windings, pumps and supports moved away from the torus."
         },
         "detail": {
           "src": "/heroes/zeta-transformer.webp",
