@@ -1,5 +1,14 @@
-# Status
+# ZETA: status
 
-Research is done: see docs/research.md. The build starts after RFX-mod is finished and committed in ../rfx-mod-anatomy.
-Reuse that viewer: index.html there reads all machine-specific content from data.js and machine.js.
-Core size and coil count are unpublished in the sources read, so the page must label them assumed.
+Date: 2026-12-23. This file is for whoever continues the work.
+
+## Done
+
+- Page, data, checks, README, AGENTS, hub entry and hub pictures.
+- The viewer has the fixes of the RFX-mod bug review.
+
+## Left
+
+- An independent review of the texts and of the running page, then a last run of all checks and the packed file.
+- Not tested: Firefox, Safari, a real phone, voice and hand input.
+- The user decides about a GitHub repository, publishing and the hub.
