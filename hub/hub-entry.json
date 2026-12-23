@@ -1,0 +1,111 @@
+{
+  "note": "For the hub session. The study is local: href is the path the hub's sync would use, and repo stays null until the owner decides. This is a Tier C study page: story, schematic model and chart position. The topology 'pinch' is new to the hub and shared with RFX-mod. Take the next free study number for code.",
+  "accent": "#e86a92",
+  "keyFigure": [
+    "200 kA",
+    "through the gas"
+  ],
+  "lawson": {
+    "label": "ZETA",
+    "date": "1957",
+    "projected": false,
+    "ionTemperature_keV": 0.09,
+    "ionDensity_m3": 1e+20,
+    "confinementTime_s": 0.0001,
+    "nTau_m3s": 1e+16,
+    "tripleProduct_keVm3s": 900000000000000.0,
+    "source": "S. E. Wurzel and S. C. Hsu, Progress toward fusion energy breakeven and gain as measured against the Lawson criterion, arXiv:2105.10954, Table VII, PDF page 24",
+    "url": "https://arxiv.org/pdf/2105.10954#page=24",
+    "note": "Discharges of 140 to 180 kA, not one shot. The survey took the ion density from the electrons and does not say how the confinement time was found. It cites a 1959 design paper that was not opened here."
+  },
+  "families": [
+    {
+      "code": "Study 0N",
+      "name": "Toroidal Pinch",
+      "deviceName": "ZETA",
+      "topology": "pinch",
+      "fieldTag": "Transformer-driven pinch · 1957",
+      "accent": "#e86a92",
+      "keyFigure": [
+        "200 kA",
+        "through the gas"
+      ],
+      "hero": "/heroes/hero-zeta-cutaway.webp",
+      "heroSmall": "/heroes/hero-zeta-cutaway-900.webp",
+      "heroThumb": "/heroes/hero-zeta-cutaway-240.webp",
+      "heroAlt": "Schematic ZETA with the front of its aluminium ring removed to show the pink gas ring, linked with two upright iron rings",
+      "heroCaption": "ZETA · Toroidal pinch",
+      "status": "Local study",
+      "live": false,
+      "external": false,
+      "href": "/devices/zeta/index.html",
+      "actionLabel": "Open study page",
+      "summary": "Toroidal pinch at Harwell that started in 1957. In January 1958 its neutrons were presented as a likely sign of a hot fusion plasma, and in May this was corrected. A short study page with the story, a schematic model and the machine's place on the Lawson chart."
+    }
+  ],
+  "devices": [
+    {
+      "id": "zeta",
+      "name": "ZETA",
+      "kind": "Toroidal pinch",
+      "topology": "pinch",
+      "status": "available",
+      "description": "The story of ZETA at Harwell, United Kingdom: how a transformer drives current through a ring of gas, what the neutrons of 1957 were, and how reversing the current showed their cause. The model is schematic. Only the size and wall of the torus follow published numbers. Reference only.",
+      "repo": null,
+      "ref": "main",
+      "entry": "index.html",
+      "exclude": [
+        "README.md",
+        "AGENTS.md",
+        "STATUS.md",
+        "ZETA.html",
+        "checks",
+        "hub",
+        "docs",
+        "out",
+        "private",
+        ".gitignore",
+        ".gitattributes"
+      ],
+      "thumb": "/heroes/zeta-cutaway.webp",
+      "thumbLabel": "ZETA cutaway showing the gas ring, the aluminium torus and two iron cores",
+      "views": {
+        "cutaway": {
+          "src": "/heroes/zeta-cutaway.webp",
+          "label": "Cutaway",
+          "caption": "The front third of the torus removed to show the gas ring."
+        },
+        "exploded": {
+          "src": "/heroes/zeta-exploded.webp",
+          "fit": "whole",
+          "label": "Exploded",
+          "caption": "Iron cores, conductors, pumps and supports moved away from the torus."
+        },
+        "detail": {
+          "src": "/heroes/zeta-transformer.webp",
+          "label": "Transformer",
+          "caption": "Two iron rings linked with the torus. The gas ring is the secondary winding."
+        }
+      },
+      "specs": [
+        [
+          "Mean diameter / bore",
+          "3 m / 1 m"
+        ],
+        [
+          "Gas current",
+          "up to 200 kA"
+        ],
+        [
+          "Pulse",
+          "up to 5 ms"
+        ],
+        [
+          "Capacitor bank",
+          "500 kJ"
+        ]
+      ],
+      "links": []
+    }
+  ]
+}

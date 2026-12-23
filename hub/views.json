@@ -1,5 +1,5 @@
-{ "name": "rfx-mod", "views": [
+{ "name": "zeta", "views": [
   { "name": "cutaway", "hero": true, "js": "__app.setMode('cut');__app.setPlasma(true);__app.homeView()" },
   { "name": "exploded", "js": "__app.setMode('explode');__app.setSpread(1);__app.homeView()" },
-  { "name": "saddle", "js": "__app.setMode('full');__app.applyLink('#part=saddle');__app.setGhost(false)" }
+  { "name": "transformer", "js": "__app.applyLink('#cut=1&hide=windings,axial,pumps,frame');__app.setPlasma(true);__app.homeView()" }
 ] }

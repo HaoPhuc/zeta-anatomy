@@ -27,12 +27,16 @@ for (const pc of list('core')) {
   for (const m of pc.children) if (named('Iron ring')(m)) vertices(m, (v) => { if (Math.abs(v.z) > 12) return; const r = Math.hypot(v.x, v.y); if (v.x * side <= 0) wrong++; r < G.R - 50 ? hole++ : r > G.R + 50 ? outer++ : wrong++; });
   ok(hole && outer && !wrong, `${pc.userData.label.toLowerCase()} is linked with the torus`);
 }
-// Coils, flanges, posts and pipes keep to their own place along the ring.
-const span = (id, test) => list(id).map((pc) => { let lo = 1e9, hi = -1e9; const mid = pc.parent.rotation.z; for (const m of pc.children) if (test(m)) vertices(m, (v) => { if (minor(v) > 59.5 && id !== 'axial') return; let a = Math.atan2(v.y, v.x) - mid; a = Math.atan2(Math.sin(a), Math.cos(a)) * 180 / Math.PI; lo = Math.min(lo, a); hi = Math.max(hi, a); }); return [mid * 180 / Math.PI + lo, mid * 180 / Math.PI + hi, pc.userData.label]; });
-const taken = [...span('axial', () => true), ...span('pumps', named('Pumping pipe')), ...[...Array(12)].map((_, j) => [j * 30 - 2.5, j * 30 + 2.5, 'flange at ' + j * 30])];
-const hits = [];
-taken.forEach((p, i) => taken.forEach((q, j) => { if (j >= i) return; const d = ((p[0] + p[1] - q[0] - q[1]) / 2 % 360 + 540) % 360 - 180; if (Math.abs(d) < (p[1] - p[0] + q[1] - q[0]) / 2) hits.push(p[2] + ' / ' + q[2]); }));
-ok(!hits.length, 'coils, pipes and flanges do not overlap ' + hits.slice(0, 4).join(', '));
+// Coils, flanges and pipes keep clear of each other. A coil or flange stands in an upright plane through the axis,
+// so the distance of a point to that plane is measured, not its angle: the angle grows towards the inside of the ring.
+const away = (v, deg) => { const a = deg * Math.PI / 180; return v.x * Math.cos(a) + v.y * Math.sin(a) < 0 ? 1e9 : Math.abs(v.y * Math.cos(a) - v.x * Math.sin(a)); };
+const coilHalf = (G.axial.turns * G.axial.w + (G.axial.turns - 1) * G.axial.gap) / 2, joint = G.torus.thick + .2;
+const coilAt = [...Array(G.axial.n)].map((_, j) => (j + .5) * 360 / G.axial.n), flangeAt = [...Array(G.torus.sections)].map((_, j) => j * 360 / G.torus.sections);
+let toCoil = 1e9, toFlange = 1e9, coilFlange = 1e9;
+// The bottom flange of the pipe is left out: it hangs 45 cm below the coils.
+each('pumps', (v) => { if (v.z < -103) return; for (const q of coilAt) toCoil = Math.min(toCoil, away(v, q) - coilHalf); for (const q of flangeAt) toFlange = Math.min(toFlange, away(v, q) - joint); }, named('Pumping pipe'));
+each('axial', (v) => { for (const q of flangeAt) coilFlange = Math.min(coilFlange, away(v, q) - joint); });
+ok(toCoil > .3 && toFlange > .3 && coilFlange > .3, `pipes, coils and flanges keep clear (${[toCoil, toFlange, coilFlange].map((x) => x.toFixed(1)).join(', ')} cm)`);
 
 // Faces point outwards: a closed solid has a positive volume.
 const inward = new Set();

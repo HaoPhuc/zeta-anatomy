@@ -1,0 +1,89 @@
+# ZETA · Study page
+
+An offline study page about ZETA, the toroidal pinch at Harwell, United Kingdom, that started in 1957. It tells the story of the 1958 neutron claim and its correction, with a schematic 3D model. Open **index.html** in a browser with WebGL. Keep the CSS files, `vendor/`, `data.js` and `machine.js` beside it. **ZETA.html** is the same page in one file. Create it with `node checks/pack.mjs`.
+
+Nothing has to be installed. Links to sources need internet access. Hand input loads MediaPipe on demand and uses the camera locally. Voice input uses the speech service of the browser, which may send audio off the device. Both start only when you switch them on.
+
+Reference only. The model shows how the machine worked. It is not a construction drawing.
+
+## What to look at
+
+1. **Run guide** tells the story in eight steps: the transformer, the pinch, the neutrons of August 1957, the claim, the test, the correction, and what came after.
+2. The chart **Neutron energy seen from one side** shows the measurement that settled the question.
+3. **How far from ignition?** places ZETA on a Lawson chart beside RFX-mod.
+4. **See how the rings link** in the header isolates the two iron cores.
+
+## Controls
+
+| Action | Mouse, touch or keyboard |
+| --- | --- |
+| Orbit | Drag, or focus the picture and press the arrow keys |
+| Pan | Right-drag, Shift-drag, or Shift with the arrow keys |
+| Zoom | Wheel, pinch, or + and − |
+| Home view | Home icon or 0 |
+| Find a part, value or source | / |
+| Inspect | Double-click, the arrow in the list, or select and press I |
+| Cutaway | C |
+| Explode, and its spread | E, then [ and ] |
+| Plasma | P in Cutaway |
+| Torus wall | H, or the eye beside Cutaway |
+| Next and previous piece | Period and comma |
+| Ghost the other parts | G |
+| Take apart | T, for the aluminium torus |
+| Go back one level | Esc, and Backspace after following a connection |
+| Share the view | Copy link |
+
+The cube menu changes the appearance: Colour, Greyscale, Blueprint or Hologram.
+
+## Evidence
+
+Every value has a tag. A source number (S1, S2, …) opens the document. **Derived** values show their arithmetic. **Assumed** values are drawing choices. **Awaiting a source** means no opened document gives the value. The research notes with quoted phrases are in `docs/research.md`.
+
+| Drawn from published numbers | Schematic |
+| --- | --- |
+| Mean diameter 3 m and bore 1 m | Radius and colour of the gas ring |
+| Aluminium wall, 1 inch | Number of sections, flanges |
+| Two iron cores linked with the torus (number and position) | Core size and cradles |
+| | Pulse and bias windings, axial field coils |
+| | Pumping lines, supports, floor level |
+
+Points to know when you use a number:
+
+- **Lawson point:** it comes from a 2021 survey that cites the 1959 design paper, which was not opened. The survey does not say how the confinement time was found.
+- **Nature papers of 1958** (S7, S8): only title, authors and issue were checked. The neutron energies come from the Geneva paper of the same group (S2).
+- **Claimed temperature:** 2 to 5 million °C was the claim of January 1958. The later survey gives about 1 million K.
+
+## Open data gaps
+
+- Size and mass of the iron cores, turns of the pulse winding, task of the bias winding.
+- Number of axial field coils and of torus sections, insulating gaps, inner lining.
+- Pumping speed, lowest pressure, layout of the capacitor bank.
+- Date of the final shutdown and the highest current reached in later years.
+
+## Files
+
+| File | Content |
+| --- | --- |
+| `data.js` | Sources, values, part records, story, charts, glossary, omissions |
+| `machine.js` | Geometry in centimetres, Z up |
+| `index.html` | Viewer: camera, drawing passes, interaction, links, test API `window.__app` |
+| `workspace.css`, `device.css`, `fonts.css` | Layout, adaptations, embedded Archivo and Red Hat Mono (OFL) |
+| `vendor/` | Three.js r160 with its MIT licence |
+| `checks/` | Data check, browser checks, packer |
+| `hub/` | Entry and transparent pictures for the Fusion Anatomy Hub |
+| `docs/` | Research notes |
+
+## Checks
+
+You need Node 22 or newer and Chrome, Chromium or Edge. Run one browser suite at a time and do not edit files during a run.
+
+```sh
+node checks/check-data.mjs data.js --cite-file index.html --release
+node checks/check.mjs . checks/smoke.json out/smoke
+node checks/gate/matrix.mjs --states checks/gate/states.json --links "#part=torus&apart=1&step=1;#hide=torus&cut=0&theme=dark;#explode=1" > out/gate.json
+node checks/check.mjs . out/gate.json out/gate
+node checks/pack.mjs
+node checks/check.mjs . checks/offline.json out/offline
+```
+
+Add `--quick` to the matrix command for a short run. In Windows PowerShell 5.1, write the matrix output with `| Out-File -Encoding ascii out/gate.json`. `node hub/render.mjs` makes the hub pictures again. It also needs Python with Pillow.
