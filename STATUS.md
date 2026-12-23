@@ -17,4 +17,4 @@ Date: 2026-12-23. This file is for whoever continues the work.
 
 - Not tested: Firefox, Safari, a real phone, voice and hand input.
 - Not opened: the Nature papers of 1958 and the 1959 design paper behind the Lawson point.
-- The user decides about a GitHub repository, publishing and the hub.
+- GitHub repository, website and hub entry. `url`, `href` and `repo` in `hub/hub-entry.json` follow the published address.
