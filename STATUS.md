@@ -7,7 +7,7 @@ Date: 2026-12-24. This file is for whoever continues the work.
 - Page, data, checks, README, AGENTS, packed file `ZETA.html`, hub entry and hub pictures.
 - An independent review of sources and running page. Its 15 findings are fixed. The largest: the pulse and bias windings are wound round the iron rings, as in the 1958 cutaway.
 - The viewer has the fixes of the RFX-mod bug review.
-- The features that all machines of the hub share: sheets beside the part, magnifier, zoom to a sub-part, the Lawson tab and the Install view. They are on the branch `feature-parity`, not merged.
+- The features that all machines of the hub share: sheets beside the part, magnifier, zoom to a sub-part, the Lawson tab and the Install view. Merged into `main` and live at https://zeta-anatomy.vercel.app since 2026-12-24.
 
 ## Last check counts
 
@@ -19,4 +19,4 @@ Date: 2026-12-24. This file is for whoever continues the work.
 
 - Not tested: Firefox, Safari, a real phone, voice and hand input, printed Install sheets.
 - Not opened: the Nature papers of 1958 and the 1959 design paper behind the Lawson point.
-- Merging `feature-parity` into `main`, which is live, and publishing it. In `hub/hub-entry.json`, `url`, `href` and `repo` follow the published address.
+- `href` and `repo` in `hub/hub-entry.json` do not hold the published addresses yet.
