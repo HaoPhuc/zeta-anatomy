@@ -86,13 +86,18 @@ ok(/23 January 1958/.test(text) && /90 per cent certain/.test(text), 'the claim 
 ok(/May 1958/.test(text) && /did not come from a uniformly hot gas/.test(text) && /They were real/.test(text), 'the correction is told: real neutrons, wrong cause');
 const strip = D.UI.guide.find((g) => g.strip).strip, value = (n) => strip.marks.find((m) => m.name === n).x;
 ok(value('Normal current') === 2.66 && value('Reversed') === 2.33 && value('Test source') === 2.45, 'neutron energies: 2.66 normal, 2.33 reversed, 2.45 test source');
-const figs = document.querySelectorAll('.lawson'), xs = [...figs[0].querySelectorAll('circle')].map((c) => +c.getAttribute('cx'));
-ok(figs.length === 2 && near((xs[1] - xs[0]) / (xs[2] - xs[0]), .12 / .33, .001), 'the energy chart is to scale');
-const main = D.UI.chart.points.filter((p) => p.main);
-ok(main.length === 1 && main[0].x === .09 && Math.abs(main[0].y / (1e20 * .09 * 1e-4) - 1) < 1e-9, 'the ZETA point is 1e20 × 0.09 × 0.0001');
-ok(/does not say how the confinement time was found/.test(text), 'the chart states what is not known');
-for (const f of figs) { const b = f.querySelector('svg').getBoundingClientRect(); ok([...f.querySelectorAll('text')].every((t) => { const r = t.getBoundingClientRect(); return r.left >= b.left - 1 && r.right <= b.right + 1; }), 'chart labels stay inside the frame'); }
-figs[0].scrollIntoView({ block: 'center' });
-ok(!/divertor|monoblock|saddle coil/i.test(document.documentElement.outerHTML.replace(/<script[\s\S]*?<\/script>/g, '')), 'no text of another machine is left');
+const figs = document.querySelectorAll('figure.strip'), xs = [...figs[0].querySelectorAll('circle')].map((c) => +c.getAttribute('cx'));
+ok(figs.length === 1 && near((xs[1] - xs[0]) / (xs[2] - xs[0]), .12 / .33, .001), 'the energy chart is to scale');
+const framed = (svg) => { const b = svg.getBoundingClientRect(); return [...svg.querySelectorAll('text')].every((t) => { const r = t.getBoundingClientRect(); return r.left >= b.left - 1 && r.right <= b.right + 1; }); };
+ok(framed(figs[0].querySelector('svg')), 'the labels of the energy chart stay inside its frame');
+document.getElementById('tChart').click();
+const main = D.LAWSON.points.filter((p) => p.kind === 'own'), lawson = document.querySelector('svg.lawson'), said = document.getElementById('inspBody').textContent;
+ok(main.length === 1 && main[0].t === .09 && Math.abs(main[0].n / (1e20 * .09 * 1e-4) - 1) < 1e-9, 'the ZETA point is 1e20 × 0.09 × 0.0001');
+ok(lawson.querySelectorAll('circle.own').length === 1 && lawson.querySelectorAll('circle').length === D.LAWSON.points.length, 'the Lawson chart draws every point');
+ok(/does not say how the confinement time was found/.test(said), 'the chart states what is not known');
+ok(framed(lawson), 'the labels of the Lawson chart stay inside its frame');
+document.getElementById('tRun').click();
+document.querySelector('figure.strip').scrollIntoView({ block: 'center' });
+ok(!/divertor|monoblock|saddle coil|magnum/i.test(document.documentElement.outerHTML.replace(/<script[\s\S]*?<\/script>/g, '')), 'no text of another machine is left');
 await settle();
 return out;

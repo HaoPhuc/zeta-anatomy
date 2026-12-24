@@ -10,8 +10,9 @@ Reference only. The model shows how the machine worked. It is not a construction
 
 1. **Run guide** tells the story in eight steps: the transformer, the pinch, the neutrons of August 1957, the claim, the test, the correction, and what came after.
 2. The chart **Neutron energy seen along the ring** shows the measurement that settled the question.
-3. **How far from ignition?** places ZETA on a Lawson chart beside RFX-mod.
+3. The **Lawson** tab places ZETA on the way to ignition, beside RFX-mod.
 4. **See how the rings link** in the header isolates the two iron cores.
+5. **Install** lists the 12 drawn flange joints. No opened source describes the real joints, so all of them are assumed.
 
 ## Controls
 
@@ -30,7 +31,13 @@ Reference only. The model shows how the machine worked. It is not a construction
 | Next and previous piece | Period and comma |
 | Ghost the other parts | G |
 | Take apart | T, for the aluminium torus |
+| Keep a sheet beside the part | Click a sub-part. Click again to close it |
+| Show or hide the kept sheets | S |
+| Zoom to the sub-part | Z, or the target on its sheet |
+| Magnifier | L while a part is inspected |
 | Go back one level | Esc, and Backspace after following a connection |
+| Joints and kit list | Install in the header. Print or save as PDF, or download a CSV file |
+| Text size | Settings, up to 2× |
 | Share the view | Copy link |
 
 The cube menu changes the appearance: Colour, Greyscale, Blueprint or Hologram.
@@ -64,7 +71,7 @@ Points to know when you use a number:
 
 | File | Content |
 | --- | --- |
-| `data.js` | Sources, values, part records, story, charts, glossary, omissions |
+| `data.js` | Sources, values, part records, story, charts, drawn joints, glossary, omissions |
 | `machine.js` | Geometry in centimetres, Z up |
 | `index.html` | Viewer: camera, drawing passes, interaction, links, test API `window.__app` |
 | `workspace.css`, `device.css`, `fonts.css` | Layout, adaptations, embedded Archivo and Red Hat Mono (OFL) |
@@ -80,11 +87,14 @@ You need Node 22 or newer and Chrome, Chromium or Edge. Run one browser suite at
 ```sh
 node checks/check-data.mjs data.js --cite-file index.html --release
 node checks/check.mjs . checks/smoke.json out/smoke
-node checks/gate/matrix.mjs --states checks/gate/states.json --links "#part=torus&apart=1&step=1;#hide=torus&cut=0&theme=dark;#explode=1" > out/gate.json
+node checks/check.mjs . checks/parity.json out/parity
+node checks/gate/matrix.mjs --states checks/gate/states.json --links "#part=torus&apart=1&step=1;#part=torus&apart=1&sheets=tube-wall,first-flange;#hide=torus&cut=0&theme=dark;#explode=1;#install=kit;#install=torus-01" > out/gate.json
 node checks/check.mjs . out/gate.json out/gate
 node checks/pack.mjs
 node checks/check.mjs . checks/offline.json out/offline
 ```
+
+`parity.json` tests the features that every machine of the hub shares. Its three files come from the hub's workbench, so do not edit them here.
 
 Add `--quick` to the matrix command for a short run. In Windows PowerShell 5.1, write the matrix output with `| Out-File -Encoding ascii out/gate.json`. `node hub/render.mjs` makes the hub pictures again. It also needs Python with Pillow.
 

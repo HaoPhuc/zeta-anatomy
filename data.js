@@ -134,23 +134,39 @@
       {name:'What was learned',text:'ZETA kept running as a physics machine. In a quiet period of the pulse the field along the ring reversed at the edge by itself, and the plasma stayed confined longer. In 1968 the current reached 1 MA, and later the machine was switched off. In 1974 a theory of J. B. Taylor explained the reversal. It is the basis of the reversed-field pinch, the family of RFX-mod.',tags:['S4','S10','S11','S13','S14']},
       {name:'From ZETA to Moscow',text:'In the 1960s laser light was used to measure the electron temperature in ZETA: about 0.17 keV. In 1969 a team from Culham took this method to the T-3 tokamak in Moscow and found more than 1 keV.',tags:['S10','S12']}
     ],
-    chart:{
-      x:[.05,50],y:[1e14,1e22],
-      points:[
-        {x:.09,y:9e14,name:'ZETA 1957',main:true,dx:11,dy:4},
-        {x:1,y:7.5e16,name:'RFX-mod 2008'},
-        {x:14,y:2.9e21,name:'Ignition, D–T',dx:-9,end:true}
-      ],
-      alt:'Triple product against ion temperature. ZETA lies at 0.09 keV and 9 times ten to the 14. RFX-mod lies at 1 keV and 7.5 times ten to the 16. The lowest value for ignition lies at 14 keV and 2.9 times ten to the 21.',
-      xLabel:'Ion temperature (keV)',yLabel:'Triple product (keV m⁻³ s)',title:'How far from ignition?',
-      caption:'ZETA at 140 to 180 kA: 10²⁰ m⁻³ × 0.09 keV × 0.0001 s = 9 × 10¹⁴. Ignition needs 2.9 × 10²¹ ÷ 9 × 10¹⁴ = 3 million times more. The values come from a survey that cites the 1959 design paper, which was not opened. The survey took the ion density from the electrons and does not say how the confinement time was found. For RFX-mod it set the ion temperature equal to the electron temperature.',
-      tags:['S4','derived']
-    },
     keyRefs:['S1','S2'],
     keyFigures:[['torus','Mean diameter','Mean diameter'],['plasma','Highest current, 1957–58','Gas current'],['windings','Energy of the bank','Bank energy'],['torus','Bore','Tube bore']],
-    install:['torus'],installNote:'Reference only. The torus was built from sections with flanges. The number of sections and the order shown here are illustrative. They are not a work instruction.',
     materials:[['steel','Aluminium torus'],['steel2','Flanges and vacuum pumps'],['iron','Iron cores'],['copper','Pulse winding'],['teal','Bias winding'],['bronze','Axial field coils'],['inconel','Pumping pipes'],['glass','Cold traps'],['blue','Supports and cradles']],
     voiceExample:'iron cores'
   };
-  root.MACHINE_DOCS={UI,VESSEL_VIEW,SOURCES,GROUPS,PARTS,JOINS,ORDER,SUBMAP,SUBDOCS,GLOSSARY,NOT_DRAWN};
+  // The Lawson chart. The notes say how this machine's own point was estimated.
+  const LAWSON={
+    lead:'A power plant needs hot, dense plasma that keeps its heat. The chart combines the three in one number, the triple product.',t:[.05,100],n:[1e14,1e23],
+    curve:{name:'Ignition line, D–T',label:['D–T ignition',20,2.2e22],what:'Our own calculation from the published fusion rate, for a clean 50:50 fuel. Lowest at 3.0 × 10²¹ near 14 keV',tag:'derived',
+      points:[[4.6,3.64e22],[5,1.64e22],[6,7.55e21],[7,5.26e21],[8,4.24e21],[10,3.35e21],[12,3.04e21],[14,2.95e21],[17,3.04e21],[20,3.28e21],[25,3.9e21],[30,4.74e21],[40,7.03e21],[50,1.02e22],[70,1.94e22],[100,4.22e22]]},
+    points:[
+      {name:'ZETA',what:'1957, at 140 to 180 kA',t:.09,n:9e14,tag:['S4','derived'],kind:'own',at:[11,4,'start']},
+      {name:'RFX-mod',what:'2008, reversed-field pinch',t:1,n:7.5e16,tag:'S4',kind:'ref'}
+    ],
+    notes:[
+      ['ZETA at 140 to 180 kA: 10²⁰ m⁻³ × 0.09 keV × 0.0001 s = 9 × 10¹⁴. The survey gives 2.9 × 10²¹ keV s m⁻³ at 14 keV as the lowest value for ignition. That is 2.9 × 10²¹ ÷ 9 × 10¹⁴ = 3 million times more. Our curve agrees with the survey.',['S4']],
+      ['The survey cites the 1959 design paper, which was not opened. It took the ion density from the electrons and does not say how the confinement time was found. Treat the point as an estimate.',['S4']],
+      ['For RFX-mod the survey set the ion temperature equal to the electron temperature.',['S4']]
+    ]
+  };
+  // Install view: only joints that are drawn. Quantities are drawn quantities for one joint.
+  const sectionJoint=j=>{
+    const name=k=>'Section '+k%12*30+'° to '+(k%12*30+30)+'°',at=j*30+30,near=name(j),next=name(j+1);
+    return {id:'torus-'+String(j+1).padStart(2,'0'),group:'torus',name:'Joint at '+at+'°',size:'Flange pair',side:'At '+at+'° round the ring',show:['torus',near],ends:[near,next],tags:['assumed'],
+      note:'Photographs in the 1958 booklet show short sections with flanges. Their number, their size and this joint are assumed. Bolts are not drawn.',
+      kit:[{doc:'torus|First flange',title:'First flange',qty:1,kind:'fitted',tag:'assumed',from:['torus',near,'First flange']},{doc:'torus|Second flange',title:'Second flange',qty:1,kind:'fitted',tag:'assumed',from:['torus',next,'Second flange']}],
+      gaps:[['Sections','Real number of sections and their angles'],['Seal','Seal type, material and replacement criteria'],['Fasteners','Number, thread, grade and torque'],['Insulation','Whether this joint had an insulating gap'],['Acceptance','Leak test and acceptance criteria']]};
+  };
+  const INSTALL={
+    RELEASE:{status:'Reference only',rev:'Study R1',date:'2026-12-24',config:'ZETA study model',
+      statusNote:'Most of this sheet is assumed. The booklet shows sections with flanges, but not how many there were or how they were joined. The 12 joints and their sizes are drawing choices. This is not a work instruction.'},
+    GROUPS:[{id:'torus',name:'Aluminium torus',size:'Joints between sections'}],
+    JOINTS:Array.from({length:12},(_,j)=>sectionJoint(j))
+  };
+  root.MACHINE_DOCS={UI,VESSEL_VIEW,SOURCES,GROUPS,PARTS,JOINS,ORDER,SUBMAP,SUBDOCS,GLOSSARY,NOT_DRAWN,LAWSON,INSTALL};
 })(globalThis);

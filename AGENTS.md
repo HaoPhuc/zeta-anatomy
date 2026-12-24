@@ -31,7 +31,10 @@ A study page about ZETA at Harwell, for university students. The story comes fir
 - `D.cut` is the open part in Cutaway, 210° to 330°. The iron rings stand at 0° and 180°, with the pulse and bias conductors wound round them in pairs, as the booklet's cutaway shows (S1 p. 14).
 - `userData.ex` moves a sub-part when its part is taken apart, `userData.apart` moves a piece in the exploded view.
 - `H` hides the torus (`VESSEL_VIEW` in `data.js`).
-- `UI` in `data.js` holds all texts of the page, the story and both charts. A guide step with `strip` draws the neutron energy chart.
+- `UI` in `data.js` holds all texts of the page and the story. A guide step with `strip` draws the neutron energy chart.
+- `LAWSON` in `data.js` holds the Lawson chart. Its notes say how each point was estimated. The ignition line was calculated here and is tagged derived.
+- `INSTALL` in `data.js` lists only joints that are drawn. Each kit line names its piece and sub-part in `from`, and the check fails if the model does not have it. Facts that no source gives read "Awaiting owner data".
+- Kept sheets stay beside the part in `#hud`. The page moves the camera to make room only while the user has not zoomed.
 - The viewer is the one of the RFX-mod study plus `energyStrip()` in `index.html`.
 
 ## Checks
