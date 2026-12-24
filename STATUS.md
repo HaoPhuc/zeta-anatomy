@@ -19,4 +19,3 @@ Date: 2026-12-24. This file is for whoever continues the work.
 
 - Not tested: Firefox, Safari, a real phone, voice and hand input, printed Install sheets.
 - Not opened: the Nature papers of 1958 and the 1959 design paper behind the Lawson point.
-- `href` and `repo` in `hub/hub-entry.json` do not hold the published addresses yet.

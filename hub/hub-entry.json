@@ -1,5 +1,5 @@
 {
-  "note": "For the hub session. The study is local: href is the path the hub's sync would use, and repo stays null until the owner decides. This is a Tier C study page: story, schematic model and chart position. The topology 'pinch' is new to the hub and shared with RFX-mod. Take the next free study number for code.",
+  "note": "For the hub session. The study is live on its own site: href and url hold that address, and repo holds the public repository. This is a Tier C study page: story, schematic model and chart position. The topology 'pinch' is new to the hub and shared with RFX-mod. Take the next free study number for code.",
   "accent": "#e86a92",
   "keyFigure": [
     "200 kA",
@@ -35,10 +35,10 @@
       "heroThumb": "/heroes/hero-zeta-cutaway-240.webp",
       "heroAlt": "Schematic ZETA with the front of its aluminium ring removed to show the pink gas ring, linked with two upright iron rings",
       "heroCaption": "ZETA · Toroidal pinch",
-      "status": "Local study",
-      "live": false,
-      "external": false,
-      "href": "/devices/zeta/index.html",
+      "status": "Live",
+      "live": true,
+      "external": true,
+      "href": "https://zeta-anatomy.vercel.app/",
       "actionLabel": "Open study page",
       "summary": "Toroidal pinch at Harwell that started in 1957. In January 1958 its neutrons were presented as a likely sign of a hot fusion plasma, and in May this was corrected. A short study page with the story, a schematic model and the machine's place on the Lawson chart."
     }
@@ -51,8 +51,9 @@
       "topology": "pinch",
       "status": "available",
       "description": "The story of ZETA at Harwell, United Kingdom: how a transformer drives current through a ring of gas, what the neutrons of 1957 were, and how reversing the current showed that they were not thermonuclear. The model is schematic. Only the size and wall of the torus follow published numbers. Reference only.",
-      "repo": null,
+      "repo": "https://github.com/HaoPhuc/zeta-anatomy",
       "ref": "main",
+      "url": "https://zeta-anatomy.vercel.app/",
       "entry": "index.html",
       "exclude": [
         "README.md",
