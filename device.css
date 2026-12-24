@@ -154,7 +154,7 @@ dialog header{display:flex;align-items:center;justify-content:space-between;font
 
 /* The neutron measurements in the story. */
 #inspBody .strip{margin:20px 0 8px}
-#inspBody .strip svg{display:block;width:100%;height:auto;overflow:visible}
+#inspBody .strip svg{margin-bottom:10px;display:block;width:100%;height:auto;overflow:visible}
 #inspBody .strip text{fill:var(--ink);font:500 12px/1 var(--sans)}
 #inspBody .strip .grid{stroke:var(--edge);stroke-width:1}
 #inspBody .strip .other{fill:var(--card);stroke:var(--ink);stroke-width:1.6}
@@ -207,6 +207,8 @@ dialog header{display:flex;align-items:center;justify-content:space-between;font
 #inspBody .setting{display:block;margin:10px 0}
 #inspBody .ref,#inspBody a{color:var(--hi-text)}
 .inst-j{overflow-wrap:anywhere}
+/* No Install text is smaller than 12 px on screen. */
+@media screen{#install :is(small,.small,.mono,.id,.chip,.await,.ev,.is-foot,legend span,legend small,thead th){font-size:max(12px,.9em)}}
 #instDoc .tw{overflow-x:auto}
 #instDoc [data-kit] table{min-width:655px}
 #instDoc [data-kit] th:first-child{width:15%}

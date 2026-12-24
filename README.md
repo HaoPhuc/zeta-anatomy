@@ -12,7 +12,7 @@ Reference only. The model shows how the machine worked. It is not a construction
 2. The chart **Neutron energy seen along the ring** shows the measurement that settled the question.
 3. The **Lawson** tab places ZETA on the way to ignition, beside RFX-mod.
 4. **See how the rings link** in the header isolates the two iron cores.
-5. **Install** lists the 12 drawn flange joints. No opened source describes the real joints, so all of them are assumed.
+5. **Install** lists the 12 drawn flange joints. The 1958 booklet shows flanges, but not how many or how they were joined, so all 12 are assumed.
 
 ## Controls
 
