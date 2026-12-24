@@ -19,4 +19,4 @@ Date: 2026-12-24. This file is for whoever continues the work.
 
 - Not tested: Firefox, Safari, a real phone, voice and hand input, printed Install sheets.
 - Not opened: the Nature papers of 1958 and the 1959 design paper behind the Lawson point.
-- GitHub repository, website and hub entry. `url`, `href` and `repo` in `hub/hub-entry.json` follow the published address.
+- Merging `feature-parity` into `main`, which is live, and publishing it. In `hub/hub-entry.json`, `url`, `href` and `repo` follow the published address.
