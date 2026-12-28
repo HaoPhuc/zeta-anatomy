@@ -1,6 +1,6 @@
 # ZETA: status
 
-Date: 2026-12-24. This file is for whoever continues the work.
+Date: 2026-12-28. This file is for whoever continues the work.
 
 ## Done
 
@@ -12,10 +12,10 @@ Date: 2026-12-24. This file is for whoever continues the work.
 ## Last check counts
 
 - Data check in release mode: 12 sections passed, 0 warnings, 0 failures.
-- Parity: 68 PASS, 0 FAIL. Smoke: 222 PASS, 0 FAIL. Offline: 51 PASS, 0 FAIL.
+- Parity: 68 PASS, 0 FAIL. Smoke: 225 PASS, 0 FAIL. Offline: 51 PASS, 0 FAIL.
 - Full gate, four themes: 2622 PASS, 0 FAIL in 49 scenarios. The two checks on the size of the picture are skipped while Install is open, because Install covers the picture.
 
 ## Left
 
-- Not tested: Firefox, Safari, a real phone, voice and hand input, printed Install sheets.
+- Not tested: Firefox, Safari, a real phone, voice and hand input. The Install sheets of two joints were printed to PDF from Chrome and are complete. A paper print was not tried.
 - Not opened: the Nature papers of 1958 and the 1959 design paper behind the Lawson point.

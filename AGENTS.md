@@ -34,7 +34,7 @@ A study page about ZETA at Harwell, for university students. The story comes fir
 - `UI` in `data.js` holds all texts of the page and the story. A guide step with `strip` draws the neutron energy chart.
 - `LAWSON` in `data.js` holds the Lawson chart. Its notes say how each point was estimated. The ignition line was calculated here and is tagged derived.
 - `INSTALL` in `data.js` lists only joints that are drawn. Each kit line names its piece and sub-part in `from`, and the check fails if the model does not have it. Facts that no source gives read "Awaiting owner data".
-- Kept sheets stay beside the part in `#hud`. The page moves the camera to make room only while the user has not zoomed.
+- Kept sheets stay beside the part in `#hud`. The page moves the camera to make room only while the user has not zoomed. On a small screen `frameParts()` also keeps the part clear of the axis marker.
 - The viewer is the one of the RFX-mod study plus `energyStrip()` in `index.html`.
 
 ## Checks
