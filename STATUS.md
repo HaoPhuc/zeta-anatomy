@@ -12,7 +12,7 @@ Date: 2026-12-28. This file is for whoever continues the work.
 ## Last check counts
 
 - Data check in release mode: 12 sections passed, 0 warnings, 0 failures.
-- Parity: 68 PASS, 0 FAIL. Smoke: 225 PASS, 0 FAIL. Offline: 51 PASS, 0 FAIL.
+- Parity: 76 PASS, 0 FAIL. Smoke: 225 PASS, 0 FAIL. Offline: 51 PASS, 0 FAIL.
 - Full gate, four themes: 2622 PASS, 0 FAIL in 49 scenarios. The two checks on the size of the picture are skipped while Install is open, because Install covers the picture.
 
 ## Left

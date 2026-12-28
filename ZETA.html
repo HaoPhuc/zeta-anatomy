@@ -3119,6 +3119,14 @@ dialog header{display:flex;align-items:center;justify-content:space-between;font
 @media(max-width:1430px){#inspPanel .tabs[role=tablist]:has(#tPart:not([hidden])){gap:7px}
  #inspPanel .tabs:has(#tPart:not([hidden])) button[role=tab]{font-size:12px;letter-spacing:-.03em;padding-inline:0}}
 
+/* Shared fixes: 12 px is the smallest text in Explode and Install, and on a phone the Spread slider has a row of its own. */
+#toolbar .slide,#toolbar .slide output{font-size:12px}
+#install :is(small,span,td,th,dd,.chip){font-size:max(12px,1em)}
+@media(max-width:660px){
+ #toolbar #rowExplore #spreadWrap:not([hidden]){flex:1 0 100%;height:auto;min-height:62px;margin:4px 0 0;padding:4px 6px 0;border-left:0}
+ #toolbar #rowExplore #spreadWrap input{width:100%}
+}
+
 </style>
 <script>
 (function(){var v={lab:1,greyscale:1,blueprint:1,dark:1},m=/[?#&]theme=([a-z]+)/.exec(location.hash+'&'+location.search),t=m&&m[1]==='drawing'?'lab':m&&v[m[1]]?m[1]:null;if(!t)try{var s=localStorage.getItem('anatomy-theme');if(s&&v[s])t=s}catch(e){}t=t||'lab';var r=document.documentElement;r.dataset.theme=t;r.classList.toggle('holo',t==='dark');r.classList.toggle('greyscale',t==='greyscale');r.classList.toggle('blueprint',t==='blueprint');r.classList.remove('t-drawing','t-greyscale','t-blueprint','t-dark');r.classList.add(t==='lab'?'t-drawing':'t-'+t)})();
